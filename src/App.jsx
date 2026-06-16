@@ -32,7 +32,7 @@ function App() {
     e.preventDefault();
 
     if (!formData.company || !formData.role) return;
-
+   
     if (editingIndex !== null) {
       const updated = [...jobs];
       updated[editingIndex] = formData;
