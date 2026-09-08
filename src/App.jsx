@@ -10,7 +10,7 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
 
-  const [editingIndex, setEditingIndex] = useState(null);
+  const [editingId, setEditingId] = useState(null);
 
   const [formData, setFormData] = useState({
     company: "",
@@ -18,61 +18,114 @@ function App() {
     location: "",
     salary: "",
     status: "Applied",
+    priority: "Medium",
+    date: "",
+    link: "",
+    notes: "",
   });
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [sortOrder, setSortOrder] = useState("newest");
 
   useEffect(() => {
     localStorage.setItem("jobs", JSON.stringify(jobs));
   }, [jobs]);
 
-  // ADD or UPDATE JOB
   const handleSubmit = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!formData.company || !formData.role) return;
-   
-    if (editingIndex !== null) {
-      const updated = [...jobs];
-      updated[editingIndex] = formData;
-      setJobs(updated);
-      setEditingIndex(null);
-    } else {
-      setJobs([...jobs, formData]);
-    }
+  if (!formData.company.trim() || !formData.role.trim()) {
+    alert("Company name and role are required.");
+    return;
+  }
 
+  if (editingId !== null) {
+    setJobs(
+      jobs.map((job) =>
+        job.id === editingId
+          ? { ...formData, id: editingId }
+          : job
+      )
+    );
+  } else {
+    const newJob = {
+      ...formData,
+      id: Date.now(),
+    };
+
+    setJobs([...jobs, newJob]);
+  }
+
+  resetForm();
+};
+
+  const resetForm = () => {
     setFormData({
       company: "",
       role: "",
       location: "",
       salary: "",
       status: "Applied",
+      priority: "Medium",
+      date: "",
+      link: "",
+      notes: "",
     });
+
+    setEditingId(null);
   };
 
-  // DELETE
-  const deleteJob = (index) => {
-    setJobs(jobs.filter((_, i) => i !== index));
-  };
-
-  // EDIT
-  const editJob = (index) => {
-    setFormData(jobs[index]);
-    setEditingIndex(index);
-  };
-
-  // FILTER
-  const filteredJobs = jobs.filter((job) => {
-    return (
-      job.company.toLowerCase().includes(search.toLowerCase()) &&
-      (statusFilter === "All" || job.status === statusFilter)
+  const deleteJob = (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this job?"
     );
-  });
+
+    if (confirmDelete) {
+      setJobs(jobs.filter((job) => job.id !== id));
+    }
+  };
+
+  const editJob = (id) => {
+    const jobToEdit = jobs.find((job) => job.id === id);
+
+    if (jobToEdit) {
+      setFormData(jobToEdit);
+      setEditingId(id);
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const filteredJobs = jobs
+    .filter((job) => {
+      const matchesSearch =
+        job.company.toLowerCase().includes(search.toLowerCase()) ||
+        job.role.toLowerCase().includes(search.toLowerCase());
+
+      const matchesStatus =
+        statusFilter === "All" ||
+        job.status === statusFilter;
+
+      return matchesSearch && matchesStatus;
+    })
+    .sort((a, b) => {
+      if (sortOrder === "newest") {
+        return b.id - a.id;
+      }
+
+      return a.id - b.id;
+    });
 
   return (
     <div className="app">
-      <h1 className="title">🚀 Job Tracker Pro</h1>
+      <header className="header">
+        <h1>🚀 Job Tracker Pro</h1>
+        <p>Track your job applications in one place</p>
+      </header>
 
       <Dashboard jobs={jobs} />
 
@@ -80,22 +133,35 @@ function App() {
         formData={formData}
         setFormData={setFormData}
         handleSubmit={handleSubmit}
-        editingIndex={editingIndex}
+        editingId={editingId}
+        resetForm={resetForm}
       />
 
-      <div className="filters">
+      <div className="toolbar">
         <input
-          placeholder="Search company..."
+          type="text"
+          placeholder="Search company or role..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        <select onChange={(e) => setStatusFilter(e.target.value)}>
-          <option>All</option>
-          <option>Applied</option>
-          <option>Interview</option>
-          <option>Selected</option>
-          <option>Rejected</option>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+        >
+          <option value="All">All Status</option>
+          <option value="Applied">Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Selected">Selected</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+        >
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
         </select>
       </div>
 

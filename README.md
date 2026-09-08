@@ -1,17 +1,108 @@
-# React + Vite
+# 🚀 Job Tracker Pro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and responsive React.js application to manage and track job applications in one place.
 
-Currently, two official plugins are available:
+## 📌 About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Job Tracker Pro helps users keep track of their job applications, interviews, selections, and rejected applications.
 
-## React Compiler
+Users can add job details, update existing applications, search and filter jobs, and save their data using browser LocalStorage.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+* ➕ Add new job applications
+* ✏️ Edit job applications
+* 🗑️ Delete job applications
+* 🔍 Search jobs by company or role
+* 🎯 Filter jobs by application status
+* ↕️ Sort jobs by newest or oldest
+* 📊 Dashboard with application statistics
+* 🔗 Add and open job links
+* 📝 Add notes for each application
+* 💾 Data persistence using LocalStorage
+* 📱 Responsive design for mobile and desktop
+* ✅ Form validation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# Job-tracker
+## 🛠️ Technologies Used
+
+* HTML5
+* CSS3
+* JavaScript
+* React.js
+* Vite
+* LocalStorage
+
+## 📂 Project Structure
+
+```text
+src/
+├── components/
+│   ├── Dashboard.jsx
+│   ├── JobCard.jsx
+│   ├── JobForm.jsx
+│   └── JobList.jsx
+├── App.jsx
+├── App.css
+└── main.jsx
+```
+
+## ⚙️ How to Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Open the project
+
+```bash
+cd job-tracker
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in the terminal.
+
+## 💡 What I Learned
+
+While building this project, I practiced:
+
+* React `useState`
+* React `useEffect`
+* Props
+* Component-based architecture
+* Array methods such as `map()`, `filter()`, and `sort()`
+* Form handling
+* CRUD operations
+* Search and filtering
+* LocalStorage
+* Conditional rendering
+* Responsive CSS
+* Basic form validation
+
+## 🎯 Future Improvements
+
+* User authentication
+* Backend API integration
+* Database storage
+* Job application reminders
+* Advanced analytics
+* Dark mode
+* Export applications to CSV
+
+## 👩‍💻 Author
+
+**Minakshi Patidar**
+
+Frontend Developer | HTML | CSS | JavaScript | React.js
